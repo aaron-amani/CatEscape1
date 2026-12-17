@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dvj36aq8fkkrx"]
+
+[ext_resource type="Script" uid="uid://8hlu3cdn8dkg" path="res://scripts/player.gd" id="1_dqkch"]
+[ext_resource type="Texture2D" uid="uid://c1uutt32ada7n" path="res://assets/characters/cat/run_01.png" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://b3ursuxp68arr" path="res://assets/characters/cat/run_03.png" id="3_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://csja01quv5g83" path="res://assets/characters/cat/run_02.png" id="4_fjrip"]
+[ext_resource type="AudioStream" uid="uid://dfdn1dfealntm" path="res://assets/audio/sfx/jump.wav" id="5_tuyoq"]
+[ext_resource type="AudioStream" uid="uid://vkcsmkm18g7c" path="res://assets/audio/sfx/hit.wav" id="6_fjrip"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b6xp3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qlg0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fjrip")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u43c8"]
+size = Vector2(41, 47)
+
+[node name="Player" type="CharacterBody2D" unique_id=1987756050 groups=["player"]]
+script = ExtResource("1_dqkch")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=589950068]
+position = Vector2(80, 33)
+sprite_frames = SubResource("SpriteFrames_b6xp3")
+animation = &"run"
+frame = 1
+frame_progress = 0.8533047
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1791648818]
+position = Vector2(79.5, 40.5)
+shape = SubResource("RectangleShape2D_u43c8")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=810726803]
+stream = ExtResource("5_tuyoq")
+volume_db = -8.0
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=148691366]
+stream = ExtResource("6_fjrip")
+volume_db = -8.0

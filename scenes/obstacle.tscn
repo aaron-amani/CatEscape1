@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://toeyxsa6qsav"]
+
+[ext_resource type="Script" uid="uid://dyyrhoehxrxrn" path="res://scripts/obstacle.gd" id="1_drdry"]
+[ext_resource type="Texture2D" uid="uid://cpvdbxkjx8up7" path="res://assets/obstacles/crate.png" id="2_cjuko"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xr6u"]
+
+[node name="Obstacle" type="Area2D" unique_id=1045629206 groups=["player"]]
+collision_layer = 0
+script = ExtResource("1_drdry")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1516087195]
+texture = ExtResource("2_cjuko")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=555491601]
+shape = SubResource("RectangleShape2D_3xr6u")

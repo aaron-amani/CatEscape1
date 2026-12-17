@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://xw4372lb2qs6"]
+
+[ext_resource type="PackedScene" uid="uid://dvj36aq8fkkrx" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://b0lsdixggykdo" path="res://scripts/game_manager.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://br7kmxcjjov6g" path="res://assets/world/sidewalk.png" id="2_0wfyh"]
+[ext_resource type="AudioStream" uid="uid://n0v65xb873x8" path="res://assets/audio/music/Oxytheme2.wav" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://3hve0vpwmdh5" path="res://assets/background/sky.png" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://c6pf85aet5cw3" path="res://assets/background/far_city.png" id="5_tipki"]
+[ext_resource type="Texture2D" uid="uid://d1pt71h8gcc2n" path="res://assets/background/near_city.png" id="6_85g3d"]
+[ext_resource type="PackedScene" uid="uid://cmmp115p1ay4w" path="res://scenes/chaser.tscn" id="8_85g3d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pb71p"]
+size = Vector2(640, 80)
+
+[node name="Main" type="Node2D" unique_id=1468024057]
+script = ExtResource("1_sugp2")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1060557151]
+position = Vector2(320, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=2142937161]
+shape = SubResource("RectangleShape2D_pb71p")
+
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=819308269]
+offset_left = -320.0
+offset_top = -40.0
+offset_right = 320.0
+offset_bottom = 40.0
+color = Color(0.27058825, 0.29411766, 0.34901962, 1)
+
+[node name="Player" parent="." unique_id=1987756050 instance=ExtResource("1_o5qli")]
+position = Vector2(150, 200)
+
+[node name="GroundVisual" type="Parallax2D" parent="." unique_id=258536911]
+z_index = 1
+scroll_scale = Vector2(1, 0)
+repeat_size = Vector2(64, 0)
+autoscroll = Vector2(-180, 0)
+repeat_times = 12
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundVisual" unique_id=1925707754]
+position = Vector2(293, 278.5)
+texture = ExtResource("2_0wfyh")
+centered = false
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1217352765]
+
+[node name="ObstacleSpawner" type="Timer" parent="." unique_id=1368871028]
+process_callback = 0
+wait_time = 2.0
+one_shot = true
+
+[node name="Sky" type="Parallax2D" parent="." unique_id=329460581]
+z_index = -30
+scroll_scale = Vector2(1, 0)
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-9, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky" unique_id=1836803963]
+position = Vector2(162.00003, -55.000008)
+scale = Vector2(1.0010841, 0.92435336)
+texture = ExtResource("4_o6xl0")
+centered = false
+
+[node name="FarCity" type="Parallax2D" parent="." unique_id=1278525542]
+z_index = -20
+scroll_scale = Vector2(1, 0)
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-36, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="FarCity" unique_id=1113383050]
+position = Vector2(174, -58.999996)
+scale = Vector2(1.0010841, 1.2132422)
+texture = ExtResource("5_tipki")
+centered = false
+
+[node name="NearCity" type="Parallax2D" parent="." unique_id=321637407]
+z_index = -10
+scroll_scale = Vector2(1, 0)
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-90, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="NearCity" unique_id=932259501]
+position = Vector2(165, -32)
+scale = Vector2(1.0042089, 1.1049091)
+texture = ExtResource("6_85g3d")
+centered = false
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=902568764]
+stream = ExtResource("4_jyhfs")
+volume_db = -15.0
+autoplay = true
+
+[node name="Chaser" parent="." unique_id=1882852674 instance=ExtResource("8_85g3d")]
+position = Vector2(-152, 195)
